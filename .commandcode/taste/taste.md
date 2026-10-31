@@ -1,0 +1,1 @@
+- Prefers landing pages split into separate pages per menu item rather than one dense home page with many sections (stated the landing page was "terlalu banyak" and asked to split it per menu into its own pages). Confidence: 0.7
