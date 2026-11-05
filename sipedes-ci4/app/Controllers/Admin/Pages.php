@@ -1,0 +1,1 @@
+<?php namespace App\Controllers\Admin; use App\Models\PageModel; class Pages extends ContentController { protected string $entity='halaman'; protected string $heading='Halaman'; public function __construct(){$this->model=new PageModel();} }

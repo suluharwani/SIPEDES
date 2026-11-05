@@ -1,0 +1,1 @@
+<?php namespace App\Controllers\Admin; use App\Models\PostModel; class Posts extends ContentController { protected string $entity='berita'; protected string $heading='Berita & Pengumuman'; public function __construct(){$this->model=new PostModel();} }

@@ -1,0 +1,1 @@
+<?php namespace App\Models; use CodeIgniter\Model; class MediaModel extends Model { protected $table='sipedes_media'; protected $allowedFields=['file_name','original_name','mime_type','file_size','alt_text']; protected $useTimestamps=false; }

@@ -1,0 +1,1 @@
+<?php namespace App\Models; use CodeIgniter\Model; class PostModel extends Model { protected $table='sipedes_posts'; protected $allowedFields=['title','slug','excerpt','content','cover_image','published_at','status']; protected $useTimestamps=true; }

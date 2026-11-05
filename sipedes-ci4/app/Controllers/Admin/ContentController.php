@@ -1,0 +1,9 @@
+<?php namespace App\Controllers\Admin; use App\Controllers\BaseController; use CodeIgniter\I18n\Time;
+abstract class ContentController extends BaseController { protected $model; protected string $entity; protected string $heading;
+ protected function rules(){return ['title'=>'required|max_length[180]','slug'=>'required|max_length[180]|regex_match[/^[a-z0-9]+(?:-[a-z0-9]+)*$/]','excerpt'=>'permit_empty|max_length[2000]','content'=>'permit_empty|max_length[20000]','status'=>'required|in_list[draft,published]','cover_image'=>'permit_empty|max_length[255]'];}
+ public function index(){return view('admin/content_list',['items'=>$this->model->orderBy('updated_at','DESC')->findAll(),'entity'=>$this->entity,'heading'=>$this->heading]);}
+ public function create(){return view('admin/content_form',['item'=>[],'entity'=>$this->entity,'heading'=>$this->heading]);}
+ public function store(){return $this->saveItem();} public function edit(int $id){$item=$this->model->find($id); if(!$item)throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(); return view('admin/content_form',compact('item')+['entity'=>$this->entity,'heading'=>$this->heading]);} public function update(int $id){return $this->saveItem($id);}
+ protected function saveItem($id=null){$data=$this->request->getPost(['title','slug','excerpt','content','cover_image','status']); if(!$this->validateData($data,$this->rules()))return redirect()->back()->withInput()->with('errors',$this->validator->getErrors()); if($this->entity==='posts')$data['published_at']=$data['status']==='published' ? ($this->model->find($id)['published_at']??Time::now()->toDateTimeString()) : null; if($id)$this->model->update($id,$data); else $this->model->insert($data); return redirect()->to(site_url('admin/'.$this->entity))->with('success','Konten disimpan.');}
+ public function delete(int $id){$this->model->delete($id);return redirect()->back()->with('success','Konten dihapus.');}
+}

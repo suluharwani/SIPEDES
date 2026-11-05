@@ -1,0 +1,1 @@
+<?php namespace App\Models; use CodeIgniter\Model; class PageModel extends Model { protected $table='sipedes_pages'; protected $allowedFields=['slug','title','excerpt','content','cover_image','status']; protected $useTimestamps=true; }
