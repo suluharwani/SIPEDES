@@ -1,0 +1,19 @@
+# Prevent direct access to CI4 project root files
+# This .htaccess lives at project root (~/domains/sipedes.sagarajersey.com/.htaccess)
+# and routes ALL web traffic into public/, so document root can stay at project root.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If request is for a real file (static asset) or directory, let Apache serve it directly
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Otherwise send to CI4 front controller in public/
+    RewriteRule ^(.*)$ public/index.php/$1 [QSA,L]
+</IfModule>
+
+# Protect sensitive folders from direct web access
+<FilesMatch "^\.env$|^\.env\.|^\.git">
+    Require all denied
+</FilesMatch>
