@@ -11,7 +11,7 @@ class SuratRequestModel extends Model
     protected $useAutoIncrement = true;
     protected $returnType = 'array';
     protected $allowedFields = [
-        'nama', 'nik', 'no_whatsapp', 'tipe_surat', 'keperluan',
+        'tracking_code', 'nama', 'nik', 'no_whatsapp', 'tipe_surat', 'keperluan',
         'status', 'catatan_admin', 'warga_id', 'surat_id',
         'processed_by', 'wa_sent_at',
     ];
@@ -86,5 +86,50 @@ class SuratRequestModel extends Model
     public function pendingCount(): int
     {
         return $this->where('status', self::STATUS_PENDING)->countAllResults();
+    }
+
+    public function generateTrackingCode(): string
+    {
+        $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $db = \Config\Database::connect();
+        do {
+            $rand = '';
+            for ($i = 0; $i < 8; $i++) {
+                $rand .= $chars[random_int(0, strlen($chars) - 1)];
+            }
+            $code = 'SR-' . $rand;
+            $exists = $db->table($this->table)->where('tracking_code', $code)->countAllResults() > 0;
+        } while ($exists);
+        return $code;
+    }
+
+    public function findByTrackingCode(string $code): ?array
+    {
+        $code = strtoupper(trim($code));
+        if ($code === '') {
+            return null;
+        }
+        $result = $this->where('tracking_code', $code)->first();
+        return $result ?: null;
+    }
+
+    public static function maskNik(?string $nik): string
+    {
+        $nik = trim((string) $nik);
+        $len = strlen($nik);
+        if ($len <= 4) {
+            return $nik;
+        }
+        return str_repeat('*', $len - 4) . substr($nik, -4);
+    }
+
+    public static function maskWhatsapp(?string $number): string
+    {
+        $n = preg_replace('/\D+/', '', (string) $number) ?? '';
+        $len = strlen($n);
+        if ($len <= 4) {
+            return $n;
+        }
+        return substr($n, 0, 3) . str_repeat('*', max(0, $len - 7)) . substr($n, -4);
     }
 }

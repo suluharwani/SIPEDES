@@ -47,6 +47,7 @@
           <a class="nav-link" href="<?= site_url('halaman/pertanian') ?>">Pertanian</a>
           <a class="nav-link" href="<?= site_url('halaman/kemasyarakatan') ?>">Kegiatan aktif</a>
           <a class="nav-link" href="<?= site_url('halaman/layanan') ?>">Layanan</a>
+          <a class="nav-link" href="<?= site_url('cek-permohonan') ?>">Cek Status</a>
           <a class="nav-link" href="<?= site_url('halaman/mitra') ?>">Mitra</a>
           <a class="nav-link" href="<?= site_url('halaman/umkm') ?>">UMKM</a>
           <a class="nav-link" href="<?= site_url('halaman/lainnya') ?>">Lainnya</a>
@@ -82,6 +83,7 @@
           <a href="<?= site_url('halaman/pertanian') ?>">Pertanian</a>
           <a href="<?= site_url('halaman/kemasyarakatan') ?>">Kegiatan aktif</a>
           <a href="<?= site_url('halaman/layanan') ?>">Layanan</a>
+          <a href="<?= site_url('cek-permohonan') ?>">Cek Status</a>
           <a href="<?= site_url('halaman/mitra') ?>">Mitra</a>
           <a href="<?= site_url('halaman/umkm') ?>">UMKM</a>
           <a href="<?= site_url('halaman/lainnya') ?>">Lainnya</a>

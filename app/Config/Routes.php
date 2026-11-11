@@ -5,6 +5,7 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'PublicSite::home');
 $routes->post('permintaan-surat', 'PublicSite::submitSuratRequest');
+$routes->get('cek-permohonan', 'PublicSite::cekPermohonan');
 $routes->get('halaman/(:segment)', 'PublicSite::page/$1');
 $routes->get('berita', 'PublicSite::posts');
 $routes->get('berita/(:segment)', 'PublicSite::post/$1');

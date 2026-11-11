@@ -33,7 +33,7 @@ class PermohonanSurat extends BaseController
         $status = (string) $req->getGet('status');
         $orderCol = (int) $req->getGet('order[0][column]');
         $orderDir = $req->getGet('order[0][dir]') === 'asc' ? 'ASC' : 'DESC';
-        $columns = ['created_at', 'nama', 'nik', 'no_whatsapp', 'tipe_surat', 'status', 'id'];
+        $columns = ['created_at', 'tracking_code', 'nama', 'nik', 'no_whatsapp', 'tipe_surat', 'status', 'id'];
         $orderBy = $columns[$orderCol] ?? 'created_at';
 
         $base = $this->model->builder();
@@ -48,6 +48,7 @@ class PermohonanSurat extends BaseController
                 ->orLike('no_whatsapp', $search)
                 ->orLike('tipe_surat', $search)
                 ->orLike('keperluan', $search)
+                ->orLike('tracking_code', $search)
                 ->groupEnd();
         }
 
@@ -60,8 +61,10 @@ class PermohonanSurat extends BaseController
             $statusLabel = SuratRequestModel::statusLabel($r['status']);
             $badgeClass = 'badge-status badge-' . esc($r['status']);
             $wa = esc($r['no_whatsapp']);
+            $kode = esc($r['tracking_code'] ?? '-');
             $rows[] = [
                 'created_at' => esc(date('d/m/Y H:i', strtotime($r['created_at']))),
+                'kode' => '<code>' . $kode . '</code>',
                 'nama' => '<strong>' . esc($r['nama']) . '</strong>',
                 'nik' => esc($r['nik']),
                 'no_whatsapp' => $wa,

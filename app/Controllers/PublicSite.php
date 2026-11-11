@@ -66,6 +66,8 @@ class PublicSite extends BaseController
                 ->with('surat_errors', $this->validator->getErrors());
         }
 
+        $data['tracking_code'] = $model->generateTrackingCode();
+
         if (! $model->insert($data)) {
             return redirect()->to($target)
                 ->withInput()
@@ -75,7 +77,8 @@ class PublicSite extends BaseController
         session()->set('last_surat_request_at', time());
 
         return redirect()->to($target)
-            ->with('surat_success', 'Permohonan surat berhasil dikirim. Petugas desa akan memverifikasi data Anda dan menghubungi melalui WhatsApp.');
+            ->with('surat_success', 'Permohonan surat berhasil dikirim. Simpan kode pelacakan Anda untuk memeriksa status pengajuan.')
+            ->with('surat_tracking_code', $data['tracking_code']);
     }
 
     public function page(string $slug)
@@ -106,6 +109,33 @@ class PublicSite extends BaseController
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
         return view('public/post', ['post' => $post]);
+    }
+
+    public function cekPermohonan()
+    {
+        $code = strtoupper(trim((string) $this->request->getGet('kode')));
+        $item = null;
+        $notFound = false;
+
+        if ($code !== '') {
+            $item = (new SuratRequestModel())->findByTrackingCode($code);
+            if (! $item) {
+                $notFound = true;
+            }
+        }
+
+        $surat = null;
+        if ($item && ! empty($item['surat_id'])) {
+            $surat = (new SuratModel())->find($item['surat_id']);
+        }
+
+        return view('public/cek_permohonan', [
+            'title' => 'Cek Status Permohonan Surat — SIPEDES',
+            'kode' => $code,
+            'item' => $item,
+            'notFound' => $notFound,
+            'surat' => $surat,
+        ]);
     }
 }
 

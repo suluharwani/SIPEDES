@@ -14,6 +14,7 @@
 <div class="panel" style="margin-bottom:16px">
   <div class="panel-head"><h2>Data Permohonan</h2></div>
   <table class="detail-table">
+    <tr><th>Kode pelacakan</th><td><strong><code><?= esc($item['tracking_code'] ?? '-') ?></code></strong></td></tr>
     <tr><th>Diajukan</th><td><?= esc(date('d F Y H:i', strtotime($item['created_at']))) ?></td></tr>
     <tr><th>Nama pemohon</th><td><?= esc($item['nama']) ?></td></tr>
     <tr><th>NIK</th><td><?= esc($item['nik']) ?></td></tr>

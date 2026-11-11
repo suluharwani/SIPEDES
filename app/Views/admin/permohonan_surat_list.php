@@ -19,6 +19,7 @@
     <thead>
       <tr>
         <th>Diajukan</th>
+        <th>Kode</th>
         <th>Nama</th>
         <th>NIK</th>
         <th>No. WhatsApp</th>
@@ -47,6 +48,7 @@ $(function () {
     order: [[0, 'desc']],
     columns: [
       { data: 'created_at' },
+      { data: 'kode' },
       { data: 'nama' },
       { data: 'nik' },
       { data: 'no_whatsapp' },
