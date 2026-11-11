@@ -36,6 +36,10 @@
     <div class="kpi-icon">🏘️</div>
     <div><strong><?= esc($rwCount) ?> RW · <?= esc($rtCount) ?> RT</strong><span>Wilayah</span></div>
   </div>
+  <div class="kpi kpi-amber">
+    <div class="kpi-icon">📝</div>
+    <div><strong><?= number_format($permohonanPending ?? 0) ?></strong><span>Permohonan Menunggu</span></div>
+  </div>
 </div>
 
 <div class="chart-grid">
@@ -90,11 +94,37 @@
   </div>
 </div>
 
+<div class="two-col" style="margin-top:20px">
+  <div class="panel">
+    <div class="panel-head"><h2>Permohonan Surat Terbaru</h2><a href="<?= site_url('admin/permohonan-surat') ?>">Lihat semua →</a></div>
+    <?php if (! empty($permohonanTerbaru)): ?>
+      <ul class="mini-list">
+      <?php foreach ($permohonanTerbaru as $p): ?>
+        <li>
+          <div>
+            <strong><?= esc($p['nama']) ?></strong>
+            <small><?= esc(\App\Models\SuratModel::label($p['tipe_surat'])) ?> · <?= esc(\App\Models\SuratRequestModel::statusLabel($p['status'])) ?></small>
+          </div>
+          <a class="dt-link" href="<?= site_url('admin/permohonan-surat/' . $p['id']) ?>">Tinjau</a>
+        </li>
+      <?php endforeach ?>
+      </ul>
+    <?php else: ?>
+      <p class="hint">Belum ada permohonan surat online.</p>
+    <?php endif ?>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Tindak Lanjut Cepat</h2></div>
+    <p class="hint">Permohonan menunggu verifikasi: <strong><?= number_format($permohonanPending ?? 0) ?></strong></p>
+    <p><a class="button" href="<?= site_url('admin/permohonan-surat') ?>">Buka Permohonan Surat</a></p>
+  </div>
+</div>
+
 <div class="quick-grid">
+  <a class="quick-card" href="<?= site_url('admin/permohonan-surat') ?>"><strong>Permohonan Online</strong><span>Tinjau, setujui, dan kirim WhatsApp</span></a>
   <a class="quick-card" href="<?= site_url('admin/warga') ?>"><strong>Data Warga</strong><span>Kelola basis data masyarakat</span></a>
   <a class="quick-card" href="<?= site_url('admin/surat') ?>"><strong>Generate Surat</strong><span>Buat dokumen perizinan warga</span></a>
   <a class="quick-card" href="<?= site_url('admin/halaman') ?>"><strong>Konten Halaman</strong><span><?= esc($counts['Halaman']) ?> halaman terdaftar</span></a>
-  <a class="quick-card" href="<?= site_url('admin/berita') ?>"><strong>Berita</strong><span><?= esc($counts['Berita']) ?> berita · <?= esc($counts['Media']) ?> media</span></a>
 </div>
 <?= $this->endSection() ?>
 

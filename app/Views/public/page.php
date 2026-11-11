@@ -17,4 +17,7 @@
     <div><?= nl2br(esc($page['content'])) ?></div>
   </div>
 </article>
+<?php if ($page['slug'] === 'layanan'): ?>
+  <?= view('public/partials/surat_request', ['suratTipes' => $suratTipes ?? \App\Models\SuratModel::TIPES, 'returnTo' => 'layanan']) ?>
+<?php endif; ?>
 <?= $this->endSection() ?>

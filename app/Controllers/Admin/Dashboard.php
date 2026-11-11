@@ -8,6 +8,7 @@ use App\Models\PostModel;
 use App\Models\MediaModel;
 use App\Models\WargaModel;
 use App\Models\SuratModel;
+use App\Models\SuratRequestModel;
 
 class Dashboard extends BaseController
 {
@@ -28,6 +29,10 @@ class Dashboard extends BaseController
         $rtCount = $warga->select('COUNT(DISTINCT rt) AS c')->first()['c'] ?? 0;
         $rwCount = $warga->select('COUNT(DISTINCT rw) AS c')->first()['c'] ?? 0;
 
+        $requestModel = new SuratRequestModel();
+        $permohonanPending = $requestModel->where('status', SuratRequestModel::STATUS_PENDING)->countAllResults();
+        $permohonanTerbaru = (new SuratRequestModel())->orderBy('created_at', 'DESC')->findAll(5);
+
         return view('admin/dashboard', [
             'totalWarga' => $totalWarga,
             'laki' => $laki,
@@ -39,6 +44,8 @@ class Dashboard extends BaseController
             'suratPerBulan' => $suratPerBulan,
             'suratTerbaru' => $suratTerbaru,
             'wargaTerbaru' => $wargaTerbaru,
+            'permohonanPending' => $permohonanPending,
+            'permohonanTerbaru' => $permohonanTerbaru,
             'rtCount' => $rtCount,
             'rwCount' => $rwCount,
             'counts' => [

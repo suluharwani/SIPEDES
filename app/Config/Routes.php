@@ -4,6 +4,7 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 $routes->get('/', 'PublicSite::home');
+$routes->post('permintaan-surat', 'PublicSite::submitSuratRequest');
 $routes->get('halaman/(:segment)', 'PublicSite::page/$1');
 $routes->get('berita', 'PublicSite::posts');
 $routes->get('berita/(:segment)', 'PublicSite::post/$1');
@@ -29,4 +30,11 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes) {
     $routes->get('surat/api/warga', 'Admin\\Surat::searchWarga');
     $routes->get('surat/api/nik', 'Admin\\Surat::findWarga');
     $routes->get('surat/(:num)/cetak', 'Admin\\Surat::print/$1');
+
+    $routes->get('permohonan-surat', 'Admin\\PermohonanSurat::index');
+    $routes->get('permohonan-surat/datatables', 'Admin\\PermohonanSurat::datatables');
+    $routes->get('permohonan-surat/(:num)', 'Admin\\PermohonanSurat::show/$1');
+    $routes->post('permohonan-surat/(:num)/approve', 'Admin\\PermohonanSurat::approve/$1');
+    $routes->post('permohonan-surat/(:num)/reject', 'Admin\\PermohonanSurat::reject/$1');
+    $routes->post('permohonan-surat/(:num)/mark-wa-sent', 'Admin\\PermohonanSurat::markWaSent/$1');
 });

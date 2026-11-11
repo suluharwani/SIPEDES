@@ -10,6 +10,7 @@
   <a href="<?= site_url('admin') ?>">SIPEDES <small>Admin</small></a>
   <nav>
     <a href="<?= site_url('admin') ?>">Dashboard</a>
+    <a href="<?= site_url('admin/permohonan-surat') ?>">Permohonan</a>
     <a href="<?= site_url('admin/warga') ?>">Warga</a>
     <a href="<?= site_url('admin/surat') ?>">Surat</a>
     <a href="<?= site_url('admin/halaman') ?>">Halaman</a>

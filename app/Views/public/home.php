@@ -81,9 +81,9 @@
         <span><small>PERIZINAN</small><strong>Pengantar &amp; izin</strong></span>
         <span class="quick-link-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="quick-link" href="<?= site_url('halaman/layanan') ?>#surat-keterangan">
+      <a class="quick-link" href="<?= site_url('halaman/layanan') ?>#permintaan-surat">
         <span class="quick-link-icon" aria-hidden="true">⌂</span>
-        <span><small>SURAT KETERANGAN</small><strong>Tanya kebutuhan surat</strong></span>
+        <span><small>PERMOHONAN ONLINE</small><strong>Ajukan surat online</strong></span>
         <span class="quick-link-arrow" aria-hidden="true">→</span>
       </a>
       <a class="quick-link quick-link-report" href="<?= site_url('halaman/layanan') ?>#lapor-desa">
