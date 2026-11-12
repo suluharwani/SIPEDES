@@ -115,3 +115,11 @@
 .wa-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .button-wa{background:#1f8f4e;color:#fff}
 .button-wa:hover{filter:brightness(.95)}
+
+/* QR pelacakan */
+.tracking-qr{margin:12px 0 8px;display:grid;gap:10px;justify-items:start}
+.tracking-qr-canvas{padding:10px;background:#fff;border:1px solid var(--line);display:inline-block;line-height:0}
+.tracking-qr-canvas img,.tracking-qr-canvas canvas{display:block;max-width:100%;height:auto}
+.tracking-qr-inline{margin-top:10px}
+.track-code-display .tracking-qr{justify-items:end}
+@media(max-width:700px){.track-code-display .tracking-qr{justify-items:start}}

@@ -42,7 +42,12 @@
           </div>
           <div class="track-code-display">
             <small>Kode pelacakan</small>
-            <strong><?= esc($item['tracking_code'] ?? $kode) ?></strong>
+            <?php $tCode = (string) ($item['tracking_code'] ?? $kode); $tUrl = site_url('cek-permohonan') . '?kode=' . rawurlencode($tCode); ?>
+            <strong><?= esc($tCode) ?></strong>
+            <div class="tracking-qr tracking-qr-inline" data-tracking-url="<?= esc($tUrl, 'attr') ?>" data-tracking-code="<?= esc($tCode, 'attr') ?>">
+              <div class="tracking-qr-canvas" aria-label="QR kode pelacakan"></div>
+              <button type="button" class="button button-outline tracking-qr-download">Unduh QR Code</button>
+            </div>
           </div>
         </div>
 

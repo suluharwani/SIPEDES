@@ -122,3 +122,97 @@
     }
   });
 })();
+
+(() => {
+  const initTrackingQR = () => {
+    const wraps = document.querySelectorAll('.tracking-qr');
+    if (!wraps.length) return;
+
+    const render = () => {
+      if (typeof QRCode === 'undefined') return;
+      wraps.forEach((wrap) => {
+        if (wrap.dataset.qrReady === '1') return;
+        const container = wrap.querySelector('.tracking-qr-canvas');
+        const url = wrap.dataset.trackingUrl || wrap.dataset.trackingCode || '';
+        if (!container || !url) return;
+        container.innerHTML = '';
+        try {
+          new QRCode(container, {
+            text: url,
+            width: 180,
+            height: 180,
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          wrap.dataset.qrReady = '1';
+        } catch (e) {
+          container.textContent = 'QR tidak dapat dibuat.';
+        }
+      });
+    };
+
+    const ensureLib = (cb) => {
+      if (typeof QRCode !== 'undefined') {
+        cb();
+        return;
+      }
+      const existing = document.querySelector('script[data-qrcode-lib="1"]');
+      if (existing) {
+        existing.addEventListener('load', cb, { once: true });
+        existing.addEventListener('error', () => {
+          wraps.forEach((w) => {
+            const c = w.querySelector('.tracking-qr-canvas');
+            if (c && !c.children.length) c.textContent = 'QR tidak dapat dimuat.';
+          });
+        }, { once: true });
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+      s.async = true;
+      s.dataset.qrcodeLib = '1';
+      s.onload = cb;
+      s.onerror = () => {
+        wraps.forEach((w) => {
+          const c = w.querySelector('.tracking-qr-canvas');
+          if (c) c.textContent = 'QR tidak dapat dimuat.';
+        });
+      };
+      document.head.appendChild(s);
+    };
+
+    ensureLib(render);
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tracking-qr-download');
+      if (!btn) return;
+      const wrap = btn.closest('.tracking-qr');
+      if (!wrap) return;
+      const code = wrap.dataset.trackingCode || 'kode';
+      const canvas = wrap.querySelector('.tracking-qr-canvas canvas');
+      if (canvas && canvas.toDataURL) {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'qr-pelacakan-' + code + '.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
+      const img = wrap.querySelector('.tracking-qr-canvas img');
+      if (img && img.src) {
+        const a = document.createElement('a');
+        a.href = img.src;
+        a.download = 'qr-pelacakan-' + code + '.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTrackingQR);
+  } else {
+    initTrackingQR();
+  }
+})();

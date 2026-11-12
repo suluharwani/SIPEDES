@@ -17,9 +17,15 @@
           <div class="notice success public-notice" role="status">
             <p><?= esc(session('surat_success')) ?></p>
             <?php if (session('surat_tracking_code')): ?>
+              <?php $trackingCode = (string) session('surat_tracking_code'); ?>
+              <?php $trackingUrl = site_url('cek-permohonan') . '?kode=' . rawurlencode($trackingCode); ?>
               <p class="tracking-code-label">Kode pelacakan Anda:</p>
-              <div class="tracking-code-box"><?= esc(session('surat_tracking_code')) ?></div>
-              <p class="hint">Gunakan kode ini di halaman <a href="<?= site_url('cek-permohonan') ?>">Cek Status Permohonan</a> untuk melacak pengajuan. Simpan kode ini dengan baik.</p>
+              <div class="tracking-code-box"><?= esc($trackingCode) ?></div>
+              <div class="tracking-qr" data-tracking-url="<?= esc($trackingUrl, 'attr') ?>" data-tracking-code="<?= esc($trackingCode, 'attr') ?>">
+                <div class="tracking-qr-canvas" aria-label="QR kode pelacakan"></div>
+                <button type="button" class="button button-outline tracking-qr-download">Unduh QR Code</button>
+              </div>
+              <p class="hint">Gunakan kode ini atau pindai QR di halaman <a href="<?= site_url('cek-permohonan') ?>">Cek Status Permohonan</a> untuk melacak pengajuan. Simpan kode/QR ini dengan baik.</p>
             <?php endif; ?>
           </div>
         <?php endif; ?>
