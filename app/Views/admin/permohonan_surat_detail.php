@@ -107,7 +107,7 @@
       <h3>Setujui &amp; Buat Surat</h3>
       <input type="hidden" name="warga_id" value="<?= esc($match['id'] ?? '') ?>">
       <?php if (! $match): ?>
-        <p class="notice error">Warga dengan NIK ini belum terdaftar. Tambahkan data warga terlebih dahulu agar surat dapat dikaitkan dengan benar, lalu muat ulang halaman ini.</p>
+        <p class="notice">Warga dengan NIK ini belum terdaftar. Jika disetujui, data warga dasar (NIK &amp; nama) akan dibuat otomatis dari data permohonan dan dikaitkan ke surat. Anda dapat melengkapi data warga setelahnya.</p>
       <?php else: ?>
         <p>Surat akan dikaitkan ke: <strong><?= esc($match['nama']) ?></strong> (NIK <?= esc($match['nik']) ?>).</p>
       <?php endif; ?>
@@ -126,7 +126,7 @@
           <input type="date" name="tanggal_terbit" value="<?= date('Y-m-d') ?>" required>
         </label>
         <label>Pejabat penandatangan
-          <input name="pejabat_nama" maxlength="150" placeholder="Nama pejabat">
+          <input name="pejabat_nama" maxlength="150" placeholder="Nama pejabat" value="<?= esc(old('pejabat_nama') ?? (session()->get('admin_name') ?? '')) ?>">
         </label>
         <label>Jabatan pejabat
           <input name="pejabat_jabatan" maxlength="100" placeholder="Contoh: Kepala Desa">
@@ -139,7 +139,7 @@
         <textarea name="keterangan" rows="2"></textarea>
       </label>
       <div class="form-actions">
-        <button class="button" type="submit" <?= $match ? '' : 'disabled' ?>>Setujui &amp; Buat Surat</button>
+        <button class="button" type="submit">Setujui &amp; Buat Surat</button>
       </div>
     </form>
 

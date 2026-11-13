@@ -114,10 +114,19 @@ class PermohonanSurat extends BaseController
                 ->with('error', 'Permohonan ini sudah diproses sebelumnya.');
         }
 
-        $warga = (new WargaModel())->findByNik($item['nik']);
+        $wargaModel = new WargaModel();
+        $warga = $wargaModel->findByNik($item['nik']);
+        if (! $warga) {
+            $wargaModel->insert([
+                'nik' => $item['nik'],
+                'nama' => $item['nama'],
+                'kewarganegaraan' => 'WNI',
+            ]);
+            $warga = $wargaModel->findByNik($item['nik']);
+        }
         if (! $warga) {
             return redirect()->to(site_url('admin/permohonan-surat/' . $id))
-                ->with('error', 'Data warga dengan NIK tersebut belum terdaftar. Tambahkan data warga terlebih dahulu.');
+                ->with('error', 'Data warga belum terdaftar dan gagal dibuat otomatis. Silakan tambah data warga terlebih dahulu.');
         }
 
         $tipe = (string) $this->request->getPost('tipe');
@@ -135,6 +144,11 @@ class PermohonanSurat extends BaseController
             'pejabat_nama' => trim((string) $this->request->getPost('pejabat_nama')),
             'pejabat_jabatan' => trim((string) $this->request->getPost('pejabat_jabatan')),
         ];
+
+        $approverName = trim((string) (session()->get('admin_name') ?? ''));
+        if ($dataSurat['pejabat_nama'] === '' && $approverName !== '') {
+            $dataSurat['pejabat_nama'] = $approverName;
+        }
 
         $rules = [
             'tipe' => 'required|in_list[' . implode(',', array_keys(SuratModel::TIPES)) . ']',
